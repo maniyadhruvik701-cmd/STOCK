@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Manager - Sign Up</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="glass auth-card animate-fade-in">
+            <h1 class="auth-title">Create Account</h1>
+            <p class="auth-subtitle">Start managing your inventory today</p>
+
+            <form id="signup-form">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="email" class="form-input" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" id="confirm-password" class="form-input" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary">Sign Up</button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="index.html" class="auth-link">Sign In</a>
+            </div>
+            <div id="error-msg" style="color: #ef4444; margin-top: 10px; font-size: 0.9rem;"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('signup-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            if (password !== confirmPassword) {
+                document.getElementById('error-msg').textContent = 'Passwords do not match';
+                return;
+            }
+
+            if (handleSignUp(email, password)) {
+                window.location.href = 'index.html';
+            } else {
+                document.getElementById('error-msg').textContent = 'User already exists';
+            }
+        });
+    </script>
+</body>
+
+</html>

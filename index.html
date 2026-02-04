@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Manager - Sign In</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="glass auth-card animate-fade-in">
+            <h1 class="auth-title">Welcome Back</h1>
+            <p class="auth-subtitle">Sign in to manage your stock</p>
+
+            <form id="signin-form">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="email" class="form-input" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+
+            <div class="auth-footer">
+                Don't have an account? <a href="signup.html" class="auth-link">Sign Up</a>
+            </div>
+            <div id="error-msg" style="color: #ef4444; margin-top: 10px; font-size: 0.9rem;"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // Inline script to handle specific page logic calling shared functions
+        document.getElementById('signin-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            if (handleSignIn(email, password)) {
+                window.location.href = 'dashboard.html';
+            } else {
+                document.getElementById('error-msg').textContent = 'Invalid credentials';
+            }
+        });
+    </script>
+</body>
+
+</html>

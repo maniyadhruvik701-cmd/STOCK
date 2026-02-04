@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Manager - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Using a simple workaround for icons if no internet: text or emoji, but here I'll try to use a CDN or just text labels -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        onerror="this.onerror=null;this.href='data:text/css;base64,';">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="glass sidebar">
+            <div class="sidebar-logo">
+                <i class="fas fa-cubes"></i> STOCK MGR
+            </div>
+            <nav>
+                <div class="nav-item active" onclick="switchSection('stock-data')" id="nav-stock-data">
+                    <i class="fas fa-table"></i> Stock Data
+                </div>
+                <!-- Requested "Sock Report" -> "Stock Report" fix handled -->
+                <div class="nav-item" onclick="switchSection('stock-report')" id="nav-stock-report">
+                    <i class="fas fa-chart-pie"></i> Stock Report
+                </div>
+                <div class="nav-item" onclick="handleLogout()" style="margin-top: auto; color: #ef4444;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Stock Data Section -->
+            <section id="stock-data-section" class="animate-fade-in">
+                <h2 class="section-title">Stock Data Entry</h2>
+                <div class="glass card">
+                    <div class="stock-table-container">
+                        <div style="margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-search" style="color: rgba(255,255,255,0.7);"></i>
+                            <input type="text" id="search-input" placeholder="Search entries..."
+                                oninput="handleSearch(this.value)"
+                                style="width: 100%; padding: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; color: white; outline: none;">
+                        </div>
+                        <table id="stock-table">
+                            <thead>
+                                <tr>
+                                    <th>Sr.No</th>
+                                    <th>Date</th>
+                                    <th>Design No</th>
+                                    <th>Image</th>
+                                    <th>Vendor Name</th>
+                                    <th>Stock Pis In</th>
+                                    <th>Stock Pis Out</th>
+                                    <th>Platform</th>
+                                    <th>Out Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stock-table-body">
+                                <!-- Rows will be added here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="add-btn-container"
+                        style="display: flex; justify-content: space-between; align-items: center;">
+                        <div class="pagination-controls" style="display: flex; gap: 10px; align-items: center;">
+                            <button class="btn-secondary" onclick="changePage(-1)" id="prev-btn">Previous</button>
+                            <span id="page-info">Page 1</span>
+                            <button class="btn-secondary" onclick="changePage(1)" id="next-btn">Next</button>
+                            <div style="display: flex; align-items: center; gap: 5px; margin-left: 10px;">
+                                <input type="number" id="jump-page-input" min="1"
+                                    style="width: 50px; padding: 5px; border-radius: 4px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.2); color: white;"
+                                    placeholder="#">
+                                <button class="btn-secondary" onclick="jumpToPage()"
+                                    style="padding: 5px 10px;">Go</button>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn-secondary" onclick="deleteAllEntries()"
+                                style="background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #fff;">
+                                <i class="fas fa-trash-alt"></i> Delete All
+                            </button>
+                            <button class="btn-secondary" onclick="addBulkRows(50)">
+                                <i class="fas fa-layer-group"></i> Add 50 Rows
+                            </button>
+                            <button class="btn-secondary" onclick="addNewRow()">
+                                <i class="fas fa-plus"></i> Add Entry
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stock Report Section -->
+            <section id="stock-report-section" class="animate-fade-in" style="display: none;">
+                <h2 class="section-title">Stock Report</h2>
+                <div class="glass card">
+                    <div class="report-controls"
+                        style="display: flex; gap: 20px; align-items: flex-end; margin-bottom: 2rem;">
+                        <div class="control-group">
+                            <label class="form-label">Start Date</label>
+                            <input type="date" id="report-start-date" class="form-input">
+                        </div>
+                        <div class="control-group">
+                            <label class="form-label">End Date</label>
+                            <input type="date" id="report-end-date" class="form-input">
+                        </div>
+                        <button class="btn-primary" style="width: auto; margin-bottom: 2px;" onclick="generateReport()">
+                            Generate Report
+                        </button>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <h3 style="margin-bottom: 1rem;">Date & Design-wise Breakdown</h3>
+                        <div class="stock-table-container">
+                            <table id="report-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Design No</th>
+                                        <th>Stock (In - Out)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="report-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="image-modal-overlay" class="modal-overlay" onclick="closeImageModal()">
+        <span class="close-modal-btn" onclick="closeImageModal()">&times;</span>
+        <div class="modal-content-wrapper" onclick="event.stopPropagation()">
+            <img id="full-image-view" class="modal-image-full" src="" alt="Full View">
+        </div>
+    </div>
+    <script src="script.js?v=4"></script>
+    <script>
+        // Check auth on load
+        if (!checkAuth()) {
+            window.location.href = 'index.html';
+        }
+        // Load initial data
+        loadStockData();
+    </script>
+</body>
+
+</html>
